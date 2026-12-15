@@ -1,0 +1,8 @@
+# Временные файлы macOS.
+.DS_Store
+
+# Временные файлы Windows.
+Thumbs.db
+
+# Настройки редактора VS Code.
+.vscode/

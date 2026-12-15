@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+
+    <!-- Этот тег помогает правильно показывать сайт на телефоне. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Контакты — ТехноСклад</title>
+
+    <!-- Подключаем обычные стили проекта. -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Адаптивные стили подключаются после обычных. -->
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <!-- Подключаем общие скрипты и проверку формы. -->
+    <script src="js/data.js" defer></script>
+    <script src="js/cart.js" defer></script>
+    <script src="js/validation.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+
+    <!-- Эта ссылка помогает пользоваться страницей с клавиатуры. -->
+    <a class="skip-link" href="#main-content">Перейти к основному содержимому</a>
+
+    <!-- Шапка сайта. -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="site-logo" href="index.html">ТехноСклад</a>
+
+            <!-- Кнопка открывает мобильное меню. -->
+            <button class="menu-button"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="site-menu">
+                Меню
+            </button>
+
+            <nav class="site-nav" id="site-menu" aria-label="Основная навигация">
+                <ul class="menu-list">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="product.html">Товар</a></li>
+                    <li><a href="cart.html">Корзина (<span class="cart-count">0</span>)</a></li>
+                    <li><a href="order.html">Заказ</a></li>
+                    <li><a href="contacts.html" aria-current="page">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Основное содержимое страницы контактов. -->
+    <main class="container" id="main-content" tabindex="-1">
+        <h1>Контакты</h1>
+
+        <div class="contact-layout">
+            <!-- Контактная информация магазина. -->
+            <section class="simple-card" aria-labelledby="contact-info-title">
+                <h2 id="contact-info-title">Наши данные</h2>
+
+                <address>
+                    <p>Учебный интернет-магазин</p>
+                    <p>Телефон: <a href="tel:+70000000000">+7 000 000-00-00</a></p>
+                    <p>E-mail: <a href="mailto:shop@example.com">shop@example.com</a></p>
+                    <p>Адрес: учебный адрес, город.</p>
+                </address>
+            </section>
+
+            <!-- Форма обратной связи. -->
+            <section class="simple-card" aria-labelledby="contact-form-title">
+                <h2 id="contact-form-title">Написать нам</h2>
+
+                <form class="simple-form js-validate-form"
+                      action="#"
+                      method="get"
+                      novalidate>
+                    <div class="form-grid">
+                        <!-- Поле имени. -->
+                        <div class="form-field">
+                            <label for="contact-name">Имя</label>
+                            <input id="contact-name"
+                                   name="name"
+                                   type="text"
+                                   autocomplete="name"
+                                   aria-describedby="contact-name-error"
+                                   required>
+                            <p class="field-error" id="contact-name-error"></p>
+                        </div>
+
+                        <!-- Поле e-mail. -->
+                        <div class="form-field">
+                            <label for="contact-email">E-mail</label>
+                            <input id="contact-email"
+                                   name="email"
+                                   type="email"
+                                   autocomplete="email"
+                                   aria-describedby="contact-email-error"
+                                   required>
+                            <p class="field-error" id="contact-email-error"></p>
+                        </div>
+
+                        <!-- Поле сообщения. -->
+                        <div class="form-field form-field-wide">
+                            <label for="contact-message">Сообщение</label>
+                            <textarea id="contact-message"
+                                      name="message"
+                                      rows="5"
+                                      aria-describedby="contact-message-error"
+                                      required></textarea>
+                            <p class="field-error" id="contact-message-error"></p>
+                        </div>
+
+                        <!-- Кнопка отправки формы. -->
+                        <div class="form-field form-field-wide">
+                            <button class="button" type="submit">Отправить</button>
+                        </div>
+                    </div>
+
+                    <!-- JavaScript выводит сюда результат проверки формы. -->
+                    <p class="form-status" role="status" aria-live="polite"></p>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <!-- Подвал страницы. -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>ТехноСклад — учебный интернет-магазин.</p>
+            <a href="catalog.html">Открыть каталог</a>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+
+    <!-- Этот тег помогает странице правильно отображаться на телефонах. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Главная — ТехноСклад</title>
+
+    <!-- Подключаем обычные стили проекта, без Bootstrap. -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Адаптивные стили подключаются после основных. -->
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <!-- Сначала загружаем товары, потом скрипты страниц и общие скрипты. -->
+    <script src="js/data.js" defer></script>
+    <script src="js/catalog.js" defer></script>
+    <script src="js/cart.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+
+    <!-- Ссылка помогает перейти сразу к содержимому с клавиатуры. -->
+    <a class="skip-link" href="#main-content">Перейти к основному содержимому</a>
+
+    <!-- Шапка сайта с простой навигацией. -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="site-logo" href="index.html">ТехноСклад</a>
+
+            <!-- Эта кнопка открывает мобильное меню. -->
+            <button class="menu-button"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="site-menu">
+                Меню
+            </button>
+
+            <!-- Навигация по страницам магазина. -->
+            <nav class="site-nav" id="site-menu" aria-label="Основная навигация">
+                <ul class="menu-list">
+                    <li><a href="index.html" aria-current="page">Главная</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="product.html">Товар</a></li>
+                    <li><a href="cart.html">Корзина (<span class="cart-count">0</span>)</a></li>
+                    <li><a href="order.html">Заказ</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Основное содержимое главной страницы. -->
+    <main class="container" id="main-content" tabindex="-1">
+
+        <!-- Главный блок страницы с текстом и изображением. -->
+        <section class="hero" aria-labelledby="hero-title">
+            <div>
+                <h1 id="hero-title">Магазин компьютерных аксессуаров</h1>
+
+                <p>
+                    Здесь можно посмотреть компьютерные мыши,
+                    клавиатуры, наушники и другие аксессуары.
+                </p>
+
+                <div class="button-row">
+                    <a class="button" href="catalog.html">Открыть каталог</a>
+                    <a class="button button-secondary" href="order.html">Оставить заявку</a>
+                </div>
+            </div>
+
+            <!-- Для изображения мыши используются разные размеры файла. -->
+            <figure class="hero-picture">
+                <img
+                    src="images/mouse-960.svg"
+                    srcset="images/mouse-480.svg 480w,
+                            images/mouse-960.svg 960w"
+                    sizes="(max-width: 767px) 92vw, 45vw"
+                    alt="Иллюстрация проводной компьютерной мыши"
+                    width="960"
+                    height="640">
+                <figcaption>Пример товара из каталога</figcaption>
+            </figure>
+        </section>
+
+        <!-- Простые блоки с информацией о магазине. -->
+        <section class="page-section" aria-labelledby="about-title">
+            <h2 id="about-title">О магазине</h2>
+
+            <div class="benefit-grid">
+                <article class="simple-card">
+                    <h3>Каталог</h3>
+                    <p>Товары можно искать и сортировать.</p>
+                </article>
+
+                <article class="simple-card">
+                    <h3>Корзина</h3>
+                    <p>Добавленные товары сохраняются в браузере.</p>
+                </article>
+
+                <article class="simple-card">
+                    <h3>Заявка</h3>
+                    <p>Поля формы проверяются перед подготовкой заявки.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- JavaScript создаёт карточки товаров внутри этого блока. -->
+        <section class="page-section" aria-labelledby="popular-title">
+            <h2 id="popular-title">Популярные товары</h2>
+
+            <div class="product-grid" id="featured-products"></div>
+
+            <!-- Здесь появляется сообщение после добавления товара в корзину. -->
+            <p class="cart-message" id="cart-message" role="status" aria-live="polite"></p>
+        </section>
+    </main>
+
+    <!-- Подвал страницы. -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>ТехноСклад — учебный интернет-магазин.</p>
+            <a href="contacts.html">Контакты</a>
+        </div>
+    </footer>
+</body>
+</html>

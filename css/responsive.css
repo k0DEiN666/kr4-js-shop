@@ -1,0 +1,114 @@
+/* Адаптивные правила написаны от маленького экрана к большому. */
+
+/* Начиная с 600 пикселей карточки могут располагаться в две колонки. */
+@media (min-width: 600px) {
+    .product-grid,
+    .benefit-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .catalog-controls {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Настройки для планшета и небольшого компьютера. */
+@media (min-width: 768px) {
+    /* Контейнер использует большую часть ширины экрана. */
+    .container {
+        width: 92%;
+    }
+
+    /* Элементы шапки располагаются в одной строке. */
+    .header-inner {
+        flex-wrap: nowrap;
+    }
+
+    /* Кнопка меню больше не нужна. */
+    .js .menu-button {
+        display: none;
+    }
+
+    /* На широком экране меню всегда видно. */
+    .site-nav,
+    .js .site-nav {
+        display: block;
+        width: auto;
+        margin-left: auto;
+    }
+
+    /* Ссылки навигации располагаются горизонтально. */
+    .menu-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    /* Главный блок становится двухколоночным. */
+    .hero {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: center;
+    }
+
+    /* Фильтр каталога становится боковой колонкой. */
+    .catalog-layout {
+        grid-template-columns: 240px minmax(0, 1fr);
+    }
+
+    /* На странице товара изображение и описание располагаются рядом. */
+    .product-detail {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+    }
+
+    /* Поля формы располагаются в две колонки. */
+    .form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Такие поля занимают всю ширину формы. */
+    .form-field-wide {
+        grid-column: 1 / -1;
+    }
+
+    /* Контакты и форма могут располагаться рядом. */
+    .contact-layout {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Панель каталога тоже может использовать несколько колонок. */
+    .catalog-controls {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        align-items: end;
+    }
+}
+
+/* Настройки для ширины небольшого компьютера. */
+@media (min-width: 1024px) {
+    .container {
+        width: 90%;
+    }
+
+    /* На компьютере в строке каталога помещаются три карточки. */
+    .product-grid,
+    .benefit-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .catalog-layout {
+        grid-template-columns: 260px minmax(0, 1fr);
+    }
+}
+
+/* Настройки для широкого монитора. */
+@media (min-width: 1440px) {
+    /* Не даём содержимому растягиваться бесконечно. */
+    .container {
+        max-width: 1200px;
+    }
+
+    /* На широком экране в строке помещаются четыре карточки. */
+    .product-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}

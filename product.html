@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+
+    <!-- Этот тег настраивает отображение страницы на мобильных устройствах. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Товар — ТехноСклад</title>
+
+    <!-- Основные стили сайта. -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Адаптивные стили подключаются после основных. -->
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <!-- Данные загружаются перед скриптом страницы товара. -->
+    <script src="js/data.js" defer></script>
+    <script src="js/product.js" defer></script>
+    <script src="js/cart.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+
+    <!-- Ссылка для перехода к основному содержимому с клавиатуры. -->
+    <a class="skip-link" href="#main-content">Перейти к основному содержимому</a>
+
+    <!-- Навигация сайта. -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="site-logo" href="index.html">ТехноСклад</a>
+
+            <!-- Кнопка открывает мобильное меню. -->
+            <button class="menu-button"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="site-menu">
+                Меню
+            </button>
+
+            <nav class="site-nav" id="site-menu" aria-label="Основная навигация">
+                <ul class="menu-list">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="product.html" aria-current="page">Товар</a></li>
+                    <li><a href="cart.html">Корзина (<span class="cart-count">0</span>)</a></li>
+                    <li><a href="order.html">Заказ</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Основное содержимое страницы товара. -->
+    <main class="container" id="main-content" tabindex="-1">
+        <h1 class="visually-hidden">Страница товара</h1>
+
+        <!-- JavaScript добавляет сюда изображение, описание и кнопку. -->
+        <div class="product-detail" id="product-details"></div>
+
+        <!-- Это сообщение показывается, если в адресе неверный номер товара. -->
+        <p class="notice" id="product-not-found" hidden>
+            Такой товар не найден. Вернитесь в каталог и выберите другой товар.
+        </p>
+
+        <!-- JavaScript добавляет строки характеристик в таблицу. -->
+        <section class="page-section" id="specifications-section"
+                 aria-labelledby="specifications-title" hidden>
+            <h2 id="specifications-title">Характеристики</h2>
+
+            <div class="table-wrapper">
+                <table class="product-table">
+                    <caption>Информация о товаре</caption>
+                    <tbody id="specifications-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Здесь выводится сообщение после добавления товара в корзину. -->
+        <p class="cart-message" id="cart-message" role="status" aria-live="polite"></p>
+    </main>
+
+    <!-- Подвал страницы. -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>ТехноСклад — учебный интернет-магазин.</p>
+            <a href="contacts.html">Контакты</a>
+        </div>
+    </footer>
+</body>
+</html>

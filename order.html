@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+
+    <!-- Этот тег нужен для мобильного отображения страницы. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Заявка — ТехноСклад</title>
+
+    <!-- Подключаем основные стили. -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Адаптивные правила подключаем после основных. -->
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <!-- Скрипт формы отвечает за проверку полей. -->
+    <script src="js/data.js" defer></script>
+    <script src="js/cart.js" defer></script>
+    <script src="js/validation.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+
+    <!-- Ссылка пропускает навигацию. -->
+    <a class="skip-link" href="#main-content">Перейти к основному содержимому</a>
+
+    <!-- Шапка сайта. -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="site-logo" href="index.html">ТехноСклад</a>
+
+            <!-- Кнопка мобильного меню. -->
+            <button class="menu-button"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="site-menu">
+                Меню
+            </button>
+
+            <nav class="site-nav" id="site-menu" aria-label="Основная навигация">
+                <ul class="menu-list">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="product.html">Товар</a></li>
+                    <li><a href="cart.html">Корзина (<span class="cart-count">0</span>)</a></li>
+                    <li><a href="order.html" aria-current="page">Заказ</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Основное содержимое страницы заказа. -->
+    <main class="container" id="main-content" tabindex="-1">
+        <h1>Заявка</h1>
+
+        <p class="notice">
+            Это учебная форма. Она проверяет поля, но не отправляет данные на сервер.
+        </p>
+
+        <!-- Атрибут novalidate отключает встроенные сообщения браузера. -->
+        <form class="simple-form js-validate-form"
+              id="order-form"
+              action="#"
+              method="get"
+              novalidate>
+
+            <div class="form-grid">
+                <!-- Поле имени. -->
+                <div class="form-field">
+                    <label for="order-name">Имя</label>
+                    <input id="order-name"
+                           name="name"
+                           type="text"
+                           autocomplete="name"
+                           aria-describedby="order-name-error"
+                           required>
+                    <p class="field-error" id="order-name-error"></p>
+                </div>
+
+                <!-- Поле электронной почты. -->
+                <div class="form-field">
+                    <label for="order-email">E-mail</label>
+                    <input id="order-email"
+                           name="email"
+                           type="email"
+                           autocomplete="email"
+                           aria-describedby="order-email-error"
+                           required>
+                    <p class="field-error" id="order-email-error"></p>
+                </div>
+
+                <!-- Поле телефона. -->
+                <div class="form-field">
+                    <label for="order-phone">Телефон</label>
+                    <input id="order-phone"
+                           name="phone"
+                           type="tel"
+                           autocomplete="tel"
+                           placeholder="+7 900 000-00-00"
+                           aria-describedby="order-phone-error"
+                           required>
+                    <p class="field-error" id="order-phone-error"></p>
+                </div>
+
+                <!-- Список товара или темы заявки. -->
+                <div class="form-field">
+                    <label for="order-product">Товар или тема заявки</label>
+                    <select id="order-product"
+                            name="product"
+                            aria-describedby="order-product-error"
+                            required>
+                        <option value="">Выберите вариант</option>
+                        <option value="mouse">Мышь</option>
+                        <option value="keyboard">Клавиатура</option>
+                        <option value="headphones">Наушники</option>
+                        <option value="accessory">Аксессуар</option>
+                        <option value="question">Общий вопрос</option>
+                    </select>
+                    <p class="field-error" id="order-product-error"></p>
+                </div>
+
+                <!-- Комментарий не является обязательным. -->
+                <div class="form-field form-field-wide">
+                    <label for="order-comment">Комментарий</label>
+                    <textarea id="order-comment"
+                              name="comment"
+                              rows="4"></textarea>
+                </div>
+
+                <!-- Чекбокс согласия. -->
+                <div class="form-field form-field-wide">
+                    <div class="checkbox-line">
+                        <input id="order-agreement"
+                               name="agreement"
+                               type="checkbox"
+                               value="yes"
+                               aria-describedby="order-agreement-error"
+                               required>
+                        <label for="order-agreement">Я согласен на обработку данных</label>
+                    </div>
+                    <p class="field-error" id="order-agreement-error"></p>
+                </div>
+
+                <!-- Кнопка отправки формы. -->
+                <div class="form-field form-field-wide">
+                    <button class="button" type="submit">Подготовить заявку</button>
+                </div>
+            </div>
+
+            <!-- Здесь JavaScript покажет ошибки или сообщение об успехе. -->
+            <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+    </main>
+
+    <!-- Подвал страницы. -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>ТехноСклад — учебный интернет-магазин.</p>
+            <a href="contacts.html">Контакты</a>
+        </div>
+    </footer>
+</body>
+</html>

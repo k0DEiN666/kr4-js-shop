@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 480 320">
+    <!-- Серый фон иллюстрации. -->
+    <rect width="480" height="320" fill="#eeeeee"/>
+
+    <!-- Контур корпуса мыши. -->
+    <path d="M240 38
+             C170 38 125 91 125 166
+             L125 211
+             C125 254 176 284 240 284
+             C304 284 355 254 355 211
+             L355 166
+             C355 91 310 38 240 38 Z"
+          fill="#ffffff"
+          stroke="#222222"
+          stroke-width="8"/>
+
+    <!-- Разделительная линия сверху мыши. -->
+    <line x1="240" y1="42" x2="240" y2="133"
+          stroke="#222222"
+          stroke-width="6"/>
+
+    <!-- Колесо мыши. -->
+    <rect x="225" y="82" width="30" height="48" rx="12"
+          fill="#cccccc"
+          stroke="#222222"
+          stroke-width="4"/>
+
+    <!-- Подпись к простой иллюстрации. -->
+    <text x="240" y="305"
+          font-family="Arial, sans-serif"
+          font-size="24"
+          text-anchor="middle"
+          fill="#111111">
+        Мышь USB
+    </text>
+</svg>
